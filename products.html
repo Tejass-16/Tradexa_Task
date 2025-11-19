@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h1 class="page-header text-center">Products List</h1>
+<div class="container">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>${{ product.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="anchor"><button class="btn btn-danger m-3"><b>Users</b></button></a>
+    <a href="/orders" class="anchor"><button class="btn btn-danger m-3"><b>Orders</b></button></a>
+</div>
+{% endblock %}
